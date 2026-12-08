@@ -1,0 +1,23 @@
+{
+  "name": "lost-and-found-detective",
+  "version": "1.0.0",
+  "description": "Agentic Lost & Found platform that matches, verifies and returns belongings using Gemini and Google Cloud.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test --experimental-test-coverage"
+  },
+  "dependencies": {
+    "@google-cloud/firestore": "^9.4.1",
+    "@google/genai": "^3.8.0",
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "google-auth-library": "^11.4.0",
+    "helmet": "^8.3.0"
+  }
+}

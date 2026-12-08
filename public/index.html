@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI detective agents that match lost and found belongings, verify ownership and arrange the return.">
+  <meta name="color-scheme" content="light dark">
+  <title>Lost &amp; Found Detective</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><circle cx='10' cy='10' r='7' fill='none' stroke='%234450d6' stroke-width='3'/><path d='m15 15 6 6' stroke='%23f2a900' stroke-width='3' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <p class="brand">
+      <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+        <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="2.6"/>
+        <path d="m15.5 15.5 5.5 5.5" stroke="var(--amber)" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      Lost &amp; Found Detective
+    </p>
+    <div class="account" id="account" hidden>
+      <button class="button ghost" id="bell" type="button" aria-expanded="false" aria-controls="inbox">
+        Alerts <span class="count" id="unread">0</span>
+      </button>
+      <span class="who" id="who"></span>
+      <button class="button ghost" id="sign-out" type="button">Sign out</button>
+      <section class="inbox card" id="inbox" aria-label="Alerts" hidden>
+        <ul id="alerts"></ul>
+      </section>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="card">This app needs JavaScript to run.</p></noscript>
+
+    <section class="welcome" id="welcome" hidden>
+      <div>
+        <h1>Lost something? <em>We’re on the case.</em></h1>
+        <p class="lead">Report it once. AI agents compare photos, descriptions, times and places, check that the claimant is the real owner, and arrange the return.</p>
+        <ol class="steps">
+          <li><strong>Intake</strong> reads your photo and description</li>
+          <li><strong>Matching</strong> compares lost and found reports</li>
+          <li><strong>Notification</strong> alerts both people</li>
+          <li><strong>Verification</strong> asks what only the owner knows</li>
+          <li><strong>Recovery</strong> secures the handover with a code</li>
+        </ol>
+      </div>
+      <form class="card sign-in" id="sign-in">
+        <h2>Open your case file</h2>
+        <div id="google-button"></div>
+        <div id="guest-fields">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" minlength="2" maxlength="40" required>
+          <button class="button primary" type="submit">Continue as guest</button>
+          <p class="hint">Guest cases are tied to this browser until you sign out.</p>
+        </div>
+      </form>
+    </section>
+
+    <div class="workspace" id="workspace" hidden>
+      <h1 class="visually-hidden">Your lost and found cases</h1>
+
+      <section class="card" aria-labelledby="report-heading">
+        <h2 id="report-heading">New report</h2>
+        <form id="report">
+          <fieldset class="switch">
+            <legend class="visually-hidden">What happened?</legend>
+            <label><input type="radio" name="type" value="lost" checked><span>I lost something</span></label>
+            <label><input type="radio" name="type" value="found"><span>I found something</span></label>
+          </fieldset>
+
+          <label for="photo">Photo <span class="hint">(recommended)</span></label>
+          <input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+          <img class="preview" id="preview" alt="Preview of your selected photo" hidden>
+
+          <label for="title">Item name</label>
+          <input id="title" name="title" minlength="3" maxlength="80" placeholder="Black leather wallet" required>
+
+          <label for="description">Description</label>
+          <textarea id="description" name="description" rows="4" minlength="10" maxlength="1000" aria-describedby="description-hint" required></textarea>
+          <p class="hint" id="description-hint">Include colour, brand, contents and marks. Only verified owners see a finder’s details.</p>
+
+          <div class="row">
+            <div>
+              <label for="location">Where?</label>
+              <input id="location" name="location" maxlength="120" minlength="2" placeholder="Central library, 2nd floor" required>
+            </div>
+            <div>
+              <label for="eventAt">When?</label>
+              <input id="eventAt" name="eventAt" type="datetime-local" required>
+            </div>
+          </div>
+
+          <div id="pickup-field" hidden>
+            <label for="pickup">Where can the owner collect it?</label>
+            <input id="pickup" name="pickup" maxlength="200" minlength="3" placeholder="Security desk, main gate">
+          </div>
+
+          <button class="button primary wide" type="submit">Start the investigation</button>
+        </form>
+        <ol class="trace" id="trace" aria-label="Agent activity" aria-live="polite"></ol>
+      </section>
+
+      <div class="results">
+        <section aria-labelledby="matches-heading">
+          <h2 id="matches-heading">Case board</h2>
+          <div class="stack" id="matches"></div>
+        </section>
+        <section aria-labelledby="reports-heading">
+          <h2 id="reports-heading">My reports</h2>
+          <ul class="stack" id="reports"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>
